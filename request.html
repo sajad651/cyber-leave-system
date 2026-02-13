@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب إجازة - جامعة الإمام الكاظم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1a1e24;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border: 1px solid #eaeef2;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.08);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #0a4b7a, #063454);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(10,75,122,0.2);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            color: #0a4b7a;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: #4a5c6a;
+            font-size: 14px;
+        }
+
+        .logo-text span {
+            color: #1a1e24;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .university-badge {
+            background: #f0f4f8;
+            color: #0a4b7a;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-section {
+            background: white;
+            border: 1px solid #eaeef2;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.04);
+            border-top: 5px solid #0a4b7a;
+        }
+
+        .section-title {
+            color: #0a4b7a;
+            font-size: 24px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeef2;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            color: #1a1e24;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group label i {
+            color: #0a4b7a;
+            width: 18px;
+        }
+
+        .form-control {
+            padding: 14px 18px;
+            background: #f9fbfd;
+            border: 1.5px solid #dce3e9;
+            border-radius: 12px;
+            color: #1a1e24;
+            font-size: 15px;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0a4b7a;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(10,75,122,0.06);
+        }
+
+        .form-control[readonly] {
+            background: #f0f4f8;
+            border-color: #d0d9e0;
+            color: #0a4b7a;
+            font-weight: 600;
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230a4b7a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 18px center;
+            padding-left: 45px;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 32px;
+            background: #0a4b7a;
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.2s;
+            border: 1px solid #063454;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background: #063454;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(10,75,122,0.2);
+        }
+
+        .student-info-card {
+            background: #f9fbfd;
+            border: 1px solid #e3e9ef;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .info-tag {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-tag span {
+            color: #4a5c6a;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .info-tag strong {
+            color: #0a4b7a;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 1px solid #dce3e9;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a5c6a;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: #0a4b7a;
+        }
+
+        .footer-link i {
+            color: #0a4b7a;
+        }
+
+        .developer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #4a5c6a;
+            font-size: 14px;
+            background: #f9fbfd;
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid #e3e9ef;
+        }
+
+        .developer span {
+            color: #0a4b7a;
+            font-weight: 700;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1a1e24;
+            font-size: 13px;
+            background: #f0f4f8;
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .secure-badge i {
+            color: #0a4b7a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #6b7c8b;
+            font-size: 13px;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #eaeef2;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>كلية الإمام الكاظم (عليه السلام)</h1>
+                    <p>Imam Al-Kadhum College (IKC)</p>
+                    <span>قسم الأمن السيبراني</span>
+                </div>
+            </div>
+            <div class="university-badge">
+                <i class="fas fa-check-circle"></i>
+                نظام معتمد رسمياً
+            </div>
+        </header>
+
+        <main>
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-plus"></i>
+                    طلب إجازة جديدة
+                </h2>
+
+                <div id="studentInfoContainer" class="student-info-card"></div>
+
+                <form id="leaveForm">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                اختر الدكتور
+                            </label>
+                            <select id="professorSelect" class="form-control" required onchange="loadSubjectsByProfessor()">
+                                <option value="">-- اختر الدكتور --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>
+                                <i class="fas fa-book"></i>
+                                المادة الدراسية
+                            </label>
+                            <select id="subjectSelect" class="form-control" required>
+                                <option value="">-- اختر المادة --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-calendar-alt"></i>
+                                تاريخ الإجازة
+                            </label>
+                            <input type="date" id="leaveDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-clock"></i>
+                                نظام الدراسة
+                            </label>
+                            <input type="text" id="studentTime" class="form-control" readonly>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>
+                                <i class="fas fa-pencil-alt"></i>
+                                سبب الإجازة
+                            </label>
+                            <textarea id="leaveReason" class="form-control" required placeholder="اكتب سبب طلب الإجازة..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال الطلب
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-main">
+                <div class="footer-links">
+                    <a href="privacy.html" class="footer-link">
+                        <i class="fas fa-shield-alt"></i>
+                        سياسة الخصوصية
+                    </a>
+                    <span class="secure-badge">
+                        <i class="fas fa-lock"></i>
+                        اتصال مشفر SSL
+                    </span>
+                </div>
+                <div class="developer">
+                    <i class="fas fa-code-branch"></i>
+                    تطوير: <span>Sajjad Qahtan Yousef</span>
+                    <span style="margin: 0 8px; color: #d0d9e0;">|</span>
+                    <i class="fas fa-envelope"></i>
+                    sajad.wwqq301@gmail.com
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <i class="fas fa-copyright"></i> 2026 كلية الإمام الكاظم (عليه السلام) - جميع الحقوق محفوظة
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const DB_KEY = 'cyberUnifiedDB';
+
+        function loadDatabase() {
+            let saved = localStorage.getItem(DB_KEY);
+            if (saved) {
+                return JSON.parse(saved);
+            } else {
+                let defaultDB = {
+                    students: [],
+                    professors: [],
+                    subjects: [],
+                    schedules: [],
+                    leaves: [],
+                    logs: []
+                };
+                localStorage.setItem(DB_KEY, JSON.stringify(defaultDB));
+                return defaultDB;
+            }
+        }
+
+        function saveDatabase(db) {
+            localStorage.setItem(DB_KEY, JSON.stringify(db));
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const studentId = urlParams.get('studentId');
+        
+        function loadStudentData() {
+            let db = loadDatabase();
+            let student = db.students.find(s => s.id == studentId);
+            
+            if (student) {
+                document.getElementById('studentInfoContainer').innerHTML = `
+                    <div class="info-tag">
+                        <span>اسم الطالب</span>
+                        <strong>${student.name}</strong>
+                    </div>
+                    <div class="info-tag">
+                        <span>المرحلة</span>
+                        <strong>${student.stage}</strong>
+                    </div>
+                    <div class="info-tag">
+                        <span>الشعبة</span>
+                        <strong>${student.group}</strong>
+                    </div>
+                    <div class="info-tag">
+                        <span>الدراسة</span>
+                        <strong>${student.time}</strong>
+                    </div>
+                `;
+                
+                document.getElementById('studentTime').value = student.time;
+                loadAllProfessors();
+            } else {
+                alert('❌ الطالب غير موجود');
+                window.location.href = 'index.html';
+            }
+        }
+
+        function loadAllProfessors() {
+            let db = loadDatabase();
+            let professorSelect = document.getElementById('professorSelect');
+            
+            professorSelect.innerHTML = '<option value="">-- اختر الدكتور --</option>';
+            
+            db.professors.forEach(prof => {
+                let option = document.createElement('option');
+                option.value = prof.id;
+                option.textContent = `${prof.name} - ${prof.title}`;
+                professorSelect.appendChild(option);
+            });
+        }
+
+        function loadSubjectsByProfessor() {
+            let professorId = document.getElementById('professorSelect').value;
+            let subjectSelect = document.getElementById('subjectSelect');
+            let db = loadDatabase();
+            
+            subjectSelect.innerHTML = '<option value="">-- اختر المادة --</option>';
+            
+            if (!professorId) return;
+            
+            let subjects = db.subjects.filter(s => s.professorId == professorId);
+            
+            if (subjects.length > 0) {
+                subjects.forEach(sub => {
+                    let option = document.createElement('option');
+                    option.value = sub.id;
+                    option.textContent = `${sub.name} - المرحلة ${sub.stage} - شعبة ${sub.group}`;
+                    subjectSelect.appendChild(option);
+                });
+            } else {
+                let option = document.createElement('option');
+                option.value = "";
+                option.textContent = "-- لا توجد مواد لهذا الدكتور --";
+                option.disabled = true;
+                subjectSelect.appendChild(option);
+            }
+        }
+
+        document.getElementById('leaveForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let db = loadDatabase();
+            let professorId = document.getElementById('professorSelect').value;
+            let subjectId = document.getElementById('subjectSelect').value;
+            let leaveDate = document.getElementById('leaveDate').value;
+            let leaveReason = document.getElementById('leaveReason').value;
+            let student = db.students.find(s => s.id == studentId);
+            
+            if (!professorId || !subjectId || !leaveDate || !leaveReason.trim()) {
+                alert('❌ الرجاء إكمال جميع الحقول');
+                return;
+            }
+            
+            let newLeave = {
+                id: Date.now(),
+                studentId: parseInt(studentId),
+                studentName: student.name,
+                professorId: parseInt(professorId),
+                professorName: db.professors.find(p => p.id == professorId)?.name,
+                subjectId: parseInt(subjectId),
+                subjectName: db.subjects.find(s => s.id == subjectId)?.name,
+                date: leaveDate,
+                reason: leaveReason,
+                status: 'pending',
+                timestamp: new Date().toLocaleString('ar-IQ')
+            };
+            
+            db.leaves.push(newLeave);
+            saveDatabase(db);
+            
+            alert('✅ تم إرسال طلب الإجازة بنجاح');
+            window.location.href = 'index.html';
+        });
+
+        window.onload = function() {
+            if (!studentId) {
+                alert('❌ خطأ: لم يتم تحديد الطالب');
+                window.location.href = 'index.html';
+            } else {
+                loadStudentData();
+                let today = new Date().toISOString().split('T')[0];
+                document.getElementById('leaveDate').min = today;
+            }
+        };
+    </script>
+</body>
+</html>

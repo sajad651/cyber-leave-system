@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخصوصية - جامعة الإمام الكاظم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1a1e24;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ===== الهيدر مع الشعار ===== */
+        .header {
+            background: white;
+            border: 1px solid #eaeef2;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.08);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #0a4b7a, #063454);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(10,75,122,0.2);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            color: #0a4b7a;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: #4a5c6a;
+            font-size: 14px;
+        }
+
+        .logo-text span {
+            color: #1a1e24;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .university-badge {
+            background: #f0f4f8;
+            color: #0a4b7a;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ===== محتوى سياسة الخصوصية ===== */
+        .privacy-section {
+            background: white;
+            border: 1px solid #eaeef2;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.04);
+            border-top: 5px solid #0a4b7a;
+        }
+
+        .section-title {
+            color: #0a4b7a;
+            font-size: 28px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeef2;
+        }
+
+        .section-title i {
+            color: #0a4b7a;
+            font-size: 32px;
+        }
+
+        .privacy-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .privacy-block {
+            background: #f9fbfd;
+            border: 1px solid #e3e9ef;
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.2s;
+        }
+
+        .privacy-block:hover {
+            border-color: #0a4b7a;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.06);
+        }
+
+        .privacy-block h3 {
+            color: #0a4b7a;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .privacy-block h3 i {
+            color: #0a4b7a;
+            width: 28px;
+            font-size: 20px;
+        }
+
+        .privacy-block p {
+            color: #1a1e24;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .privacy-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .privacy-list li {
+            color: #4a5c6a;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .privacy-list li i {
+            color: #0a4b7a;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .highlight-box {
+            background: #eef7ff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 25px;
+            margin: 20px 0;
+            border-right: 5px solid #0a4b7a;
+        }
+
+        .highlight-box p {
+            color: #0a4b7a;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info {
+            background: white;
+            border: 1px solid #e3e9ef;
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #1a1e24;
+        }
+
+        .contact-item i {
+            color: #0a4b7a;
+            width: 24px;
+            font-size: 18px;
+        }
+
+        .contact-item strong {
+            color: #0a4b7a;
+            margin-left: 5px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 32px;
+            background: #0a4b7a;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+            border: 1px solid #063454;
+            margin-top: 20px;
+        }
+
+        .btn-back:hover {
+            background: #063454;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(10,75,122,0.2);
+        }
+
+        .btn-back i {
+            font-size: 16px;
+        }
+
+        /* ===== الفوتر - بدون رقم هاتف ===== */
+        .footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 1px solid #dce3e9;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a5c6a;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: #0a4b7a;
+        }
+
+        .footer-link i {
+            color: #0a4b7a;
+        }
+
+        .developer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #4a5c6a;
+            font-size: 14px;
+            background: #f9fbfd;
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid #e3e9ef;
+        }
+
+        .developer span {
+            color: #0a4b7a;
+            font-weight: 700;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1a1e24;
+            font-size: 13px;
+            background: #f0f4f8;
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .secure-badge i {
+            color: #0a4b7a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #6b7c8b;
+            font-size: 13px;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #eaeef2;
+        }
+
+        @media (max-width: 768px) {
+            .privacy-section {
+                padding: 25px;
+            }
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ===== الهيدر مع الشعار ===== -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>كلية الإمام الكاظم (عليه السلام)</h1>
+                    <p>Imam Al-Kadhum College (IKC)</p>
+                    <span>قسم الأمن السيبراني</span>
+                </div>
+            </div>
+            <div class="university-badge">
+                <i class="fas fa-check-circle"></i>
+                نظام معتمد رسمياً
+            </div>
+        </header>
+
+        <!-- ===== سياسة الخصوصية ===== -->
+        <main>
+            <div class="privacy-section">
+                <h2 class="section-title">
+                    <i class="fas fa-shield-alt"></i>
+                    سياسة الخصوصية والأمان
+                </h2>
+                
+                <div class="privacy-content">
+                    <!-- مقدمة -->
+                    <div class="highlight-box">
+                        <p>
+                            <i class="fas fa-info-circle"></i>
+                            مرحباً بك في نظام إدارة الإجازات الإلكتروني - قسم الأمن السيبراني
+                        </p>
+                        <p style="color: #4a5c6a; font-weight: normal; margin-bottom: 0;">
+                            نحن في كلية الإمام الكاظم (عليه السلام) نلتزم بأعلى معايير الخصوصية وحماية البيانات. هذه السياسة توضح كيفية جمع واستخدام وحماية معلوماتك الشخصية.
+                        </p>
+                    </div>
+
+                    <!-- المعلومات التي نجمعها -->
+                    <div class="privacy-block">
+                        <h3>
+                            <i class="fas fa-database"></i>
+                            المعلومات التي نجمعها
+                        </h3>
+                        <ul class="privacy-list">
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <strong>بيانات الطلاب:</strong> الاسم الثلاثي، المرحلة الدراسية، الشعبة، نظام الدراسة (صباحي/مسائي)، سجل الغيابات والإجازات.
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <strong>بيانات أعضاء هيئة التدريس:</strong> الاسم، البريد الإلكتروني الجامعي، اللقب العلمي، المواد الدراسية.
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <strong>طلبات الإجازات:</strong> تواريخ الإجازات، أسباب الطلب، حالة الطلب (قيد الانتظار، مقبول، مرفوض).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- كيفية حماية بياناتك -->
+                    <div class="privacy-block">
+                        <h3>
+                            <i class="fas fa-lock"></i>
+                            كيفية حماية بياناتك
+                        </h3>
+                        <ul class="privacy-list">
+                            <li>
+                                <i class="fas fa-shield-virus"></i>
+                                <strong>التشفير الكامل:</strong> جميع البيانات مشفرة باستخدام معيار AES-256، نفس المعيار المستخدم في الأنظمة البنكية.
+                            </li>
+                            <li>
+                                <i class="fas fa-user-secret"></i>
+                                <strong>الخصوصية التامة:</strong> بيانات الطلاب والدكاترة لا تشارك مع أي جهة خارجية، وتستخدم فقط للأغراض الأكاديمية.
+                            </li>
+                            <li>
+                                <i class="fas fa-history"></i>
+                                <strong>سجل العمليات:</strong> نظام متقدم يسجل جميع الإجراءات لضمان الشفافية والمحاسبة.
+                            </li>
+                            <li>
+                                <i class="fas fa-id-card"></i>
+                                <strong>صلاحيات محددة:</strong> كل مستخدم لديه صلاحيات محدودة حسب دوره (طالب، دكتور، رئيس قسم، أدمن).
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <strong>جلسات آمنة:</strong> جلسات العمل تنتهي تلقائياً بعد 30 دقيقة من عدم النشاط.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- حقوقك -->
+                    <div class="privacy-block">
+                        <h3>
+                            <i class="fas fa-gavel"></i>
+                            حقوقك القانونية
+                        </h3>
+                        <ul class="privacy-list">
+                            <li>
+                                <i class="fas fa-check-circle" style="color: #00aa00;"></i>
+                                حق الوصول إلى بياناتك الشخصية في أي وقت
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" style="color: #00aa00;"></i>
+                                حق طلب تصحيح أي خطأ في بياناتك
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" style="color: #00aa00;"></i>
+                                حق طلب حذف بياناتك (مع التقيد بالأنظمة الجامعية)
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle" style="color: #00aa00;"></i>
+                                حق الحصول على نسخة من بياناتك الشخصية
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ملفات تعريف الارتباط -->
+                    <div class="privacy-block">
+                        <h3>
+                            <i class="fas fa-cookie-bite"></i>
+                            سياسة ملفات تعريف الارتباط (Cookies)
+                        </h3>
+                        <p style="margin-bottom: 15px;">
+                            يستخدم النظام ملفات تعريف الارتباط للأغراض التالية فقط:
+                        </p>
+                        <ul class="privacy-list">
+                            <li>
+                                <i class="fas fa-check"></i>
+                                تذكر جلسة المستخدم لتسهيل التصفح
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                تحسين أداء النظام وسرعته
+                            </li>
+                            <li>
+                                <i class="fas fa-ban" style="color: #c44536;"></i>
+                                لا نستخدم ملفات تعريف الارتباط لأغراض تسويقية أو إعلانية
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- معلومات التواصل -->
+                    <div class="privacy-block">
+                        <h3>
+                            <i class="fas fa-headset"></i>
+                            التواصل مع مسؤول حماية البيانات
+                        </h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span><strong>البريد الإلكتروني:</strong> sajad.wwqq301@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-user"></i>
+                                <span><strong>مسؤول حماية البيانات:</strong> Sajjad Qahtan Yousef</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span><strong>العنوان:</strong> كلية الإمام الكاظم (عليه السلام) - قسم الأمن السيبراني</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- آخر تحديث -->
+                    <div style="text-align: center; margin-top: 20px; color: #6b7c8b; font-size: 14px;">
+                        <i class="fas fa-calendar-alt"></i>
+                        آخر تحديث: 13 فبراير 2026
+                    </div>
+
+                    <!-- زر العودة -->
+                    <div style="text-align: center; margin-top: 30px;">
+                        <a href="index.html" class="btn-back">
+                            <i class="fas fa-arrow-right"></i>
+                            العودة إلى الصفحة الرئيسية
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===== الفوتر - بدون رقم هاتف ===== -->
+        <footer class="footer">
+            <div class="footer-main">
+                <div class="footer-links">
+                    <a href="privacy.html" class="footer-link">
+                        <i class="fas fa-shield-alt"></i>
+                        سياسة الخصوصية
+                    </a>
+                    <span class="secure-badge">
+                        <i class="fas fa-lock"></i>
+                        اتصال مشفر SSL
+                    </span>
+                </div>
+                <div class="developer">
+                    <i class="fas fa-code-branch"></i>
+                    تطوير: <span>Sajjad Qahtan Yousef</span>
+                    <span style="margin: 0 8px; color: #d0d9e0;">|</span>
+                    <i class="fas fa-envelope"></i>
+                    sajad.wwqq301@gmail.com
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <i class="fas fa-copyright"></i> 2026 كلية الإمام الكاظم (عليه السلام) - جميع الحقوق محفوظة
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

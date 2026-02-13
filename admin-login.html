@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول الأدمن - جامعة الإمام الكاظم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1a1e24;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            max-width: 450px;
+            width: 100%;
+        }
+
+        /* ===== الهيدر مع الشعار ===== */
+        .header {
+            background: white;
+            border: 1px solid #eaeef2;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.08);
+            padding: 25px 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .logo-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #0a4b7a, #063454);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 10px rgba(10,75,122,0.2);
+        }
+
+        .logo-text h1 {
+            color: #0a4b7a;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: #4a5c6a;
+            font-size: 14px;
+        }
+
+        /* ===== بطاقة تسجيل الدخول ===== */
+        .login-card {
+            background: white;
+            border: 1px solid #eaeef2;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.04);
+            border-top: 5px solid #0a4b7a;
+        }
+
+        .login-title {
+            color: #0a4b7a;
+            font-size: 24px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            justify-content: center;
+        }
+
+        .login-title i {
+            color: #0a4b7a;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            color: #1a1e24;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .form-group label i {
+            color: #0a4b7a;
+            width: 18px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 18px;
+            background: #f9fbfd;
+            border: 1.5px solid #dce3e9;
+            border-radius: 12px;
+            color: #1a1e24;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0a4b7a;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(10,75,122,0.06);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: #0a4b7a;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.2s;
+            border: 1px solid #063454;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            background: #063454;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(10,75,122,0.2);
+        }
+
+        .info-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #eef7ff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            color: #4a5c6a;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .info-box i {
+            color: #0a4b7a;
+            margin-left: 5px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #6b7c8b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- ===== الهيدر ===== -->
+        <div class="header">
+            <div class="logo-icon">
+                <i class="fas fa-university"></i>
+            </div>
+            <div class="logo-text">
+                <h1>كلية الإمام الكاظم (عليه السلام)</h1>
+                <p>Imam Al-Kadhum College (IKC)</p>
+                <span style="color: #0a4b7a; font-weight: 600;">قسم الأمن السيبراني</span>
+            </div>
+        </div>
+
+        <!-- ===== بطاقة تسجيل الدخول ===== -->
+        <div class="login-card">
+            <h2 class="login-title">
+                <i class="fas fa-crown"></i>
+                دخول الأدمن
+            </h2>
+
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> اسم المستخدم</label>
+                <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم" value="admin">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> كلمة المرور</label>
+                <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" value="admin123">
+            </div>
+
+            <button onclick="login()" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i>
+                تسجيل الدخول
+            </button>
+
+            <div id="errorMessage" class="error-message">
+                <i class="fas fa-exclamation-circle"></i>
+                اسم المستخدم أو كلمة المرور غير صحيحة
+            </div>
+
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                للدخول التجريبي: <strong>admin</strong> / <strong>admin123</strong>
+            </div>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-copyright"></i> 2026 كلية الإمام الكاظم (عليه السلام) - جميع الحقوق محفوظة
+        </div>
+    </div>
+
+    <script>
+        // ==================== بيانات الدخول الثابتة ====================
+        const ADMIN_USERNAME = "sajad";
+        const ADMIN_PASSWORD = "077Sajad@";
+
+        // ==================== التحقق من تسجيل الدخول ====================
+        function login() {
+            let username = document.getElementById('username').value.trim();
+            let password = document.getElementById('password').value.trim();
+
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                // حفظ حالة تسجيل الدخول
+                localStorage.setItem('adminLoggedIn', 'true');
+                
+                // رسالة نجاح
+                alert('✅ تم تسجيل الدخول بنجاح');
+                
+                // التوجيه لصفحة الأدمن
+                window.location.href = 'admin.html';
+            } else {
+                // إظهار رسالة خطأ
+                document.getElementById('errorMessage').classList.add('show');
+                
+                // إخفاء الرسالة بعد 3 ثواني
+                setTimeout(() => {
+                    document.getElementById('errorMessage').classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // ==================== التحقق إذا كان المستخدم دخل قبل ====================
+        window.onload = function() {
+            // إذا كان المستخدم مسجل دخوله بالفعل، حوله لصفحة الأدمن
+            if (localStorage.getItem('adminLoggedIn') === 'true') {
+                window.location.href = 'admin.html';
+            }
+        };
+    </script>
+</body>
+</html>

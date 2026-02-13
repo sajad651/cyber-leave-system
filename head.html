@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رئاسة القسم - جامعة الإمام الكاظم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- EmailJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tahoma', 'Arial', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #1a1e24;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border: 1px solid #eaeef2;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.08);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #0a4b7a, #063454);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(10,75,122,0.2);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            color: #0a4b7a;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            color: #4a5c6a;
+            font-size: 14px;
+        }
+
+        .logo-text span {
+            color: #1a1e24;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .head-badge {
+            background: #0a4b7a;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #063454;
+        }
+
+        .sound-control-panel {
+            background: white;
+            border: 1px solid #eaeef2;
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.04);
+            border-right: 5px solid #0a4b7a;
+        }
+
+        .sound-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .sound-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 30px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: #0a4b7a;
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        .sound-selector {
+            padding: 10px 15px;
+            border: 2px solid #d0d9e0;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #1a1e24;
+            background: white;
+            cursor: pointer;
+            min-width: 180px;
+        }
+
+        .sound-selector:focus {
+            outline: none;
+            border-color: #0a4b7a;
+        }
+
+        .btn-sound-test {
+            padding: 10px 20px;
+            background: #f0f4f8;
+            border: 1px solid #d0d9e0;
+            border-radius: 10px;
+            color: #1a1e24;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-sound-test:hover {
+            background: #e3e9ef;
+            transform: translateY(-2px);
+        }
+
+        .btn-sound-test i {
+            color: #0a4b7a;
+        }
+
+        .sound-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #f0f4f8;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #4a5c6a;
+        }
+
+        .sound-status.on {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .sound-status.off {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #eaeef2;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.04);
+            border-top: 3px solid #0a4b7a;
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            color: #0a4b7a;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0a4b7a;
+        }
+
+        .stat-label {
+            color: #4a5c6a;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 16px;
+            border: 1px solid #eaeef2;
+        }
+
+        .nav-tab {
+            padding: 12px 25px;
+            background: #f0f4f8;
+            border: 1px solid #d0d9e0;
+            border-radius: 12px;
+            color: #1a1e24;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav-tab i {
+            color: #0a4b7a;
+        }
+
+        .nav-tab.active {
+            background: #0a4b7a;
+            color: white;
+            border-color: #063454;
+        }
+
+        .nav-tab.active i {
+            color: white;
+        }
+
+        .nav-tab:hover {
+            background: #e3e9ef;
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active:hover {
+            background: #063454;
+        }
+
+        .content-section {
+            background: white;
+            border: 1px solid #eaeef2;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(10,75,122,0.04);
+            border-top: 5px solid #0a4b7a;
+        }
+
+        .section-title {
+            color: #0a4b7a;
+            font-size: 24px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeef2;
+        }
+
+        .request-card {
+            background: #f9fbfd;
+            border: 1px solid #e3e9ef;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-right: 5px solid #ffc107;
+        }
+
+        .request-card.approved {
+            border-right-color: #28a745;
+        }
+
+        .request-card.rejected {
+            border-right-color: #dc3545;
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e3e9ef;
+        }
+
+        .request-id {
+            background: #0a4b7a;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .request-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #ffc107;
+            color: #1a1e24;
+        }
+
+        .status-approved {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-rejected {
+            background: #dc3545;
+            color: white;
+        }
+
+        .request-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .detail-item span {
+            color: #4a5c6a;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .detail-item strong {
+            color: #1a1e24;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .request-reason {
+            background: white;
+            border: 1px solid #e3e9ef;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .request-reason strong {
+            color: #0a4b7a;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-approve {
+            padding: 12px 25px;
+            background: #28a745;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-approve:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-reject {
+            padding: 12px 25px;
+            background: #dc3545;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-reject:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .log-entry {
+            background: #f9fbfd;
+            border-right: 5px solid #0a4b7a;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 0 10px 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .log-icon {
+            width: 40px;
+            height: 40px;
+            background: #eef7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a4b7a;
+            font-size: 18px;
+        }
+
+        .log-content {
+            flex: 1;
+        }
+
+        .log-details {
+            color: #1a1e24;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .log-time {
+            color: #6b7c8b;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 1px solid #dce3e9;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a5c6a;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: #0a4b7a;
+        }
+
+        .footer-link i {
+            color: #0a4b7a;
+        }
+
+        .developer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #4a5c6a;
+            font-size: 14px;
+            background: #f9fbfd;
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid #e3e9ef;
+        }
+
+        .developer span {
+            color: #0a4b7a;
+            font-weight: 700;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1a1e24;
+            font-size: 13px;
+            background: #f0f4f8;
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .secure-badge i {
+            color: #0a4b7a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: #6b7c8b;
+            font-size: 13px;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 1px solid #eaeef2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>كلية الإمام الكاظم (عليه السلام)</h1>
+                    <p>Imam Al-Kadhum College (IKC)</p>
+                    <span>قسم الأمن السيبراني</span>
+                </div>
+            </div>
+            <div class="head-badge">
+                <i class="fas fa-user-tie"></i>
+                رئاسة القسم
+            </div>
+        </header>
+
+        <div class="sound-control-panel">
+            <div class="sound-controls">
+                <div class="sound-toggle">
+                    <span style="font-weight: 600;">🔊 التنبيه الصوتي:</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="soundToggle" checked onchange="toggleSound()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <select id="soundSelector" class="sound-selector" onchange="changeSound()">
+                    <option value="official">🔔 صوت رسمي حكومي</option>
+                    <option value="iphone">📱 صوت آيفون</option>
+                    <option value="nokia">📟 صوت نوكيا كلاسيك</option>
+                    <option value="classic">🎵 صوت كلاسيكي</option>
+                </select>
+
+                <button class="btn-sound-test" onclick="testSound()">
+                    <i class="fas fa-volume-up"></i> اختبار الصوت
+                </button>
+            </div>
+
+            <div id="soundStatus" class="sound-status on">
+                <i class="fas fa-volume-up"></i> <span>التنبيه الصوتي مفعل</span>
+            </div>
+        </div>
+
+        <audio id="officialSound" preload="auto" style="display: none;">
+            <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="iphoneSound" preload="auto" style="display: none;">
+            <source src="https://www.soundjay.com/misc/sounds/iphone-notification-1.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="nokiaSound" preload="auto" style="display: none;">
+            <source src="https://www.soundjay.com/misc/sounds/nokia-ringtone-1.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="classicSound" preload="auto" style="display: none;">
+            <source src="https://www.soundjay.com/misc/sounds/bell-ringing-01.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="stats-grid" id="statsContainer"></div>
+
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showSection('pending', this)">
+                <i class="fas fa-clock"></i> الطلبات المعلقة
+                <span style="background: #ffc107; color: #1a1e24; padding: 2px 8px; border-radius: 10px; font-size: 12px;" id="pendingCountBadge">0</span>
+            </div>
+            <div class="nav-tab" onclick="showSection('approved', this)">
+                <i class="fas fa-check-circle"></i> الإجازات المقبولة
+            </div>
+            <div class="nav-tab" onclick="showSection('rejected', this)">
+                <i class="fas fa-times-circle"></i> الإجازات المرفوضة
+            </div>
+            <div class="nav-tab" onclick="showSection('logs', this)">
+                <i class="fas fa-history"></i> سجل العمليات
+            </div>
+        </div>
+
+        <div id="pendingSection" class="content-section">
+            <h2 class="section-title"><i class="fas fa-clock"></i> طلبات الإجازة المعلقة</h2>
+            <div id="pendingLeavesList"></div>
+        </div>
+
+        <div id="approvedSection" class="content-section hidden">
+            <h2 class="section-title"><i class="fas fa-check-circle"></i> الإجازات المقبولة</h2>
+            <div id="approvedLeavesList"></div>
+        </div>
+
+        <div id="rejectedSection" class="content-section hidden">
+            <h2 class="section-title"><i class="fas fa-times-circle"></i> الإجازات المرفوضة</h2>
+            <div id="rejectedLeavesList"></div>
+        </div>
+
+        <div id="logsSection" class="content-section hidden">
+            <h2 class="section-title"><i class="fas fa-history"></i> سجل العمليات</h2>
+            <div id="logsList"></div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-main">
+                <div class="footer-links">
+                    <a href="privacy.html" class="footer-link">
+                        <i class="fas fa-shield-alt"></i> سياسة الخصوصية
+                    </a>
+                    <span class="secure-badge">
+                        <i class="fas fa-lock"></i> اتصال مشفر SSL
+                    </span>
+                </div>
+                <div class="developer">
+                    <i class="fas fa-code-branch"></i> تطوير: <span>Sajjad Qahtan Yousef</span>
+                    <span style="margin: 0 8px; color: #d0d9e0;">|</span>
+                    <i class="fas fa-envelope"></i> sajad.wwqq301@gmail.com
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <i class="fas fa-copyright"></i> 2026 كلية الإمام الكاظم (عليه السلام) - جميع الحقوق محفوظة
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== تهيئة EmailJS ====================
+        emailjs.init("rEFBroCJjfY7Dj8Si");
+
+        // ==================== قاعدة البيانات الموحدة ====================
+        const DB_KEY = 'cyberUnifiedDB';
+
+        function loadDatabase() {
+            let saved = localStorage.getItem(DB_KEY);
+            if (saved) {
+                return JSON.parse(saved);
+            } else {
+                let defaultDB = {
+                    students: [
+                        { id: 1, name: "أحمد محمد جاسم", stage: "الأولى", time: "صباحي", group: "A", absences: 2, leaves: 1 },
+                        { id: 2, name: "سارة علي حسين", stage: "الأولى", time: "صباحي", group: "B", absences: 0, leaves: 0 },
+                        { id: 3, name: "عمر خالد عبد", stage: "الأولى", time: "مسائي", group: "A", absences: 1, leaves: 0 },
+                        { id: 4, name: "فاطمة أحمد رضا", stage: "الأولى", time: "مسائي", group: "B", absences: 3, leaves: 1 }
+                    ],
+                    professors: [
+                        { id: 101, name: "د. أحمد النجار", email: "ahmed.nagar@imam.edu", title: "أستاذ مساعد" },
+                        { id: 102, name: "د. سارة العمري", email: "sara.omari@imam.edu", title: "أستاذ" },
+                        { id: 103, name: "د. خالد البغدادي", email: "khalid.baghdadi@imam.edu", title: "مدرس" },
+                        { id: 104, name: "د. زينب الكاظمي", email: "zainab.kadhum@imam.edu", title: "أستاذ مساعد" }
+                    ],
+                    subjects: [
+                        { id: 201, name: "أمن الشبكات", professorId: 101, stage: "الأولى", group: "A" },
+                        { id: 202, name: "اختراق أخلاقي", professorId: 102, stage: "الأولى", group: "B" },
+                        { id: 203, name: "برمجة آمنة", professorId: 103, stage: "الثانية", group: "A" },
+                        { id: 204, name: "تشفير", professorId: 104, stage: "الثانية", group: "B" }
+                    ],
+                    schedules: [],
+                    leaves: [
+                        {
+                            id: 1001,
+                            studentId: 1,
+                            subjectId: 201,
+                            date: "2026-02-20",
+                            reason: "ظرف عائلي طارئ",
+                            status: "pending",
+                            timestamp: new Date().toLocaleString('ar-IQ')
+                        }
+                    ],
+                    logs: []
+                };
+                localStorage.setItem(DB_KEY, JSON.stringify(defaultDB));
+                return defaultDB;
+            }
+        }
+
+        function saveDatabase(db) {
+            localStorage.setItem(DB_KEY, JSON.stringify(db));
+            updateAllDisplays();
+        }
+
+        // ==================== نظام الصوت ====================
+        let soundEnabled = true;
+        let currentSound = 'official';
+        let lastCount = 0;
+
+        function loadSoundSettings() {
+            let savedSound = localStorage.getItem('selectedSound');
+            let savedToggle = localStorage.getItem('soundEnabled');
+            if (savedSound) {
+                currentSound = savedSound;
+                document.getElementById('soundSelector').value = savedSound;
+            }
+            if (savedToggle !== null) {
+                soundEnabled = savedToggle === 'true';
+                document.getElementById('soundToggle').checked = soundEnabled;
+                updateSoundStatus();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = document.getElementById('soundToggle').checked;
+            localStorage.setItem('soundEnabled', soundEnabled);
+            updateSoundStatus();
+        }
+
+        function updateSoundStatus() {
+            let statusDiv = document.getElementById('soundStatus');
+            if (soundEnabled) {
+                statusDiv.className = 'sound-status on';
+                statusDiv.innerHTML = '<i class="fas fa-volume-up"></i><span>التنبيه الصوتي مفعل</span>';
+            } else {
+                statusDiv.className = 'sound-status off';
+                statusDiv.innerHTML = '<i class="fas fa-volume-mute"></i><span>التنبيه الصوتي متوقف</span>';
+            }
+        }
+
+        function changeSound() {
+            currentSound = document.getElementById('soundSelector').value;
+            localStorage.setItem('selectedSound', currentSound);
+            testSound();
+        }
+
+        function testSound() {
+            if (!soundEnabled) return alert('⚠️ التنبيه الصوتي متوقف');
+            let soundId = currentSound + 'Sound';
+            let audio = document.getElementById(soundId);
+            if (audio) {
+                audio.volume = 0.7;
+                audio.currentTime = 0;
+                audio.play().catch(e => console.log('لا يمكن تشغيل الصوت'));
+            }
+        }
+
+        function playNotificationSound() {
+            if (!soundEnabled) return;
+            let soundId = currentSound + 'Sound';
+            let audio = document.getElementById(soundId);
+            if (audio) {
+                audio.volume = 0.7;
+                audio.currentTime = 0;
+                audio.play().catch(e => console.log('لا يمكن تشغيل الصوت'));
+            }
+        }
+
+        function startNotificationChecker() {
+            checkForNewLeaves();
+            setInterval(checkForNewLeaves, 10000);
+        }
+
+        function checkForNewLeaves() {
+            let db = loadDatabase();
+            let pendingLeaves = db.leaves.filter(l => l.status === 'pending');
+            let currentCount = pendingLeaves.length;
+            document.getElementById('pendingCountBadge').innerText = currentCount;
+            if (currentCount > lastCount) {
+                playNotificationSound();
+                addLog('notification', `وصل طلب إجازة جديد (إجمالي ${currentCount} طلب معلق)`);
+            }
+            lastCount = currentCount;
+        }
+
+        function updateStats() {
+            let db = loadDatabase();
+            let pendingCount = db.leaves.filter(l => l.status === 'pending').length;
+            let approvedCount = db.leaves.filter(l => l.status === 'approved').length;
+            let rejectedCount = db.leaves.filter(l => l.status === 'rejected').length;
+            let totalLeaves = db.leaves.length;
+            document.getElementById('statsContainer').innerHTML = `
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-clock"></i></div><div class="stat-number">${pendingCount}</div><div class="stat-label">طلبات معلقة</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-number">${approvedCount}</div><div class="stat-label">إجازات مقبولة</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-times-circle"></i></div><div class="stat-number">${rejectedCount}</div><div class="stat-label">إجازات مرفوضة</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="fas fa-envelope"></i></div><div class="stat-number">${totalLeaves}</div><div class="stat-label">إجمالي الطلبات</div></div>
+            `;
+        }
+
+        function displayLeaves(status, containerId) {
+            let db = loadDatabase();
+            let container = document.getElementById(containerId);
+            let filteredLeaves = db.leaves.filter(l => l.status === status);
+            
+            if (filteredLeaves.length === 0) {
+                container.innerHTML = `<div style="text-align: center; padding: 50px; color: #6b7c8b;"><i class="fas fa-inbox" style="font-size: 50px;"></i><p>لا توجد إجازات ${status === 'pending' ? 'معلقة' : status === 'approved' ? 'مقبولة' : 'مرفوضة'}</p></div>`;
+                return;
+            }
+            
+            let html = '';
+            filteredLeaves.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            filteredLeaves.forEach(leave => {
+                let student = db.students.find(s => s.id == leave.studentId);
+                let subject = db.subjects.find(s => s.id == leave.subjectId);
+                let professor = subject ? db.professors.find(p => p.id == subject.professorId) : null;
+                
+                let statusClass = leave.status === 'pending' ? 'status-pending' : leave.status === 'approved' ? 'status-approved' : 'status-rejected';
+                let statusText = leave.status === 'pending' ? 'قيد الانتظار' : leave.status === 'approved' ? 'مقبولة' : 'مرفوضة';
+                
+                html += `
+                    <div class="request-card ${leave.status}">
+                        <div class="request-header">
+                            <span class="request-id">طلب رقم: ${leave.id}</span>
+                            <span class="request-status ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="request-details">
+                            <div class="detail-item"><span>الطالب</span><strong>${student ? student.name : ''}</strong></div>
+                            <div class="detail-item"><span>المرحلة</span><strong>${student ? student.stage : ''}</strong></div>
+                            <div class="detail-item"><span>الدراسة</span><strong>${student ? student.time : ''}</strong></div>
+                            <div class="detail-item"><span>الكروب</span><strong>${student ? student.group : ''}</strong></div>
+                            <div class="detail-item"><span>المادة</span><strong>${subject ? subject.name : ''}</strong></div>
+                            <div class="detail-item"><span>الدكتور</span><strong>${professor ? professor.name : ''}</strong></div>
+                            <div class="detail-item"><span>التاريخ</span><strong>${leave.date}</strong></div>
+                        </div>
+                        <div class="request-reason"><strong>السبب:</strong><p>${leave.reason}</p></div>
+                        ${leave.status === 'pending' ? `
+                            <div class="request-actions">
+                                <button onclick="approveLeave(${leave.id})" class="btn-approve"><i class="fas fa-check-circle"></i> موافقة</button>
+                                <button onclick="rejectLeave(${leave.id})" class="btn-reject"><i class="fas fa-times-circle"></i> رفض</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // ==================== الموافقة على الإجازة مع إرسال إيميل (محدث) ====================
+        function approveLeave(leaveId) {
+            let db = loadDatabase();
+            let leave = db.leaves.find(l => l.id == leaveId);
+            if (!leave) return;
+            
+            leave.status = 'approved';
+            
+            let student = db.students.find(s => s.id == leave.studentId);
+            if (student) student.leaves += 1;
+            
+            let subject = db.subjects.find(s => s.id == leave.subjectId);
+            let professor = subject ? db.professors.find(p => p.id == subject.professorId) : null;
+            
+            if (professor && professor.email) {
+                console.log('جاري إرسال إيميل إلى:', professor.email);
+                
+                // المتغيرات المطلوبة حسب الصورة
+                let templateParams = {
+                    to_email: professor.email,
+                    to_name: professor.name,
+                    student_name: student ? student.name : '',
+                    student_stage: student ? student.stage : '',
+                    student_time: student ? student.time : '',
+                    student_group: student ? student.group : '',
+                    subject_name: subject ? subject.name : '',
+                    leave_date: leave.date,
+                    reason: leave.reason,
+                    from_name: 'رئاسة قسم الأمن السيبراني',
+                    // المتغيرات الإضافية الموجودة في الصورة
+                    student_password: '********', // يمكن تجاهله أو تركه فارغاً
+                };
+                
+                emailjs.send('service_z38s2bh', 'template_yhllxns', templateParams)
+                    .then(() => {
+                        console.log('✅ تم إرسال الإيميل بنجاح');
+                        addLog('email', `تم إرسال إشعار للدكتور ${professor.name}`);
+                        alert(`✅ تم إرسال إشعار للدكتور ${professor.name}`);
+                    })
+                    .catch((error) => {
+                        console.log('❌ فشل إرسال الإيميل', error);
+                        addLog('email_failed', `فشل إرسال إشعار للدكتور ${professor.name}`);
+                        alert('❌ فشل إرسال الإيميل');
+                    });
+            } else {
+                alert('⚠️ لا يوجد بريد إلكتروني للدكتور');
+            }
+            
+            addLog('approve', `تمت الموافقة على إجازة للطالب ${student ? student.name : ''}`);
+            saveDatabase(db);
+        }
+
+        function rejectLeave(leaveId) {
+            let db = loadDatabase();
+            let leave = db.leaves.find(l => l.id == leaveId);
+            if (!leave) return;
+            leave.status = 'rejected';
+            let student = db.students.find(s => s.id == leave.studentId);
+            addLog('reject', `تم رفض إجازة للطالب ${student ? student.name : ''}`);
+            saveDatabase(db);
+            alert('❌ تم رفض الإجازة');
+        }
+
+        function addLog(action, details) {
+            let db = loadDatabase();
+            let log = {
+                id: Date.now(),
+                action: action,
+                details: details,
+                user: 'رئيس القسم',
+                timestamp: new Date().toLocaleString('ar-IQ')
+            };
+            db.logs.unshift(log);
+            saveDatabase(db);
+            displayLogs();
+        }
+
+        function displayLogs() {
+            let db = loadDatabase();
+            let container = document.getElementById('logsList');
+            if (db.logs.length === 0) {
+                container.innerHTML = '<p style="text-align: center;">لا توجد عمليات</p>';
+                return;
+            }
+            let html = '';
+            db.logs.slice(0, 30).forEach(log => {
+                html += `<div class="log-entry"><div class="log-icon"><i class="fas ${log.action === 'approve' ? 'fa-check-circle' : log.action === 'reject' ? 'fa-times-circle' : log.action === 'email' ? 'fa-envelope' : 'fa-info-circle'}"></i></div><div class="log-content"><div class="log-details">${log.details}</div><div class="log-time"><i class="fas fa-clock"></i> ${log.timestamp}</div></div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function showSection(section, element) {
+            document.getElementById('pendingSection').classList.add('hidden');
+            document.getElementById('approvedSection').classList.add('hidden');
+            document.getElementById('rejectedSection').classList.add('hidden');
+            document.getElementById('logsSection').classList.add('hidden');
+            document.getElementById(section + 'Section').classList.remove('hidden');
+            let tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+            if (section === 'pending') displayLeaves('pending', 'pendingLeavesList');
+            if (section === 'approved') displayLeaves('approved', 'approvedLeavesList');
+            if (section === 'rejected') displayLeaves('rejected', 'rejectedLeavesList');
+            if (section === 'logs') displayLogs();
+        }
+
+        function updateAllDisplays() {
+            updateStats();
+            displayLeaves('pending', 'pendingLeavesList');
+            displayLeaves('approved', 'approvedLeavesList');
+            displayLeaves('rejected', 'rejectedLeavesList');
+            displayLogs();
+        }
+
+        window.onload = function() {
+            loadDatabase();
+            loadSoundSettings();
+            updateAllDisplays();
+            startNotificationChecker();
+        };
+    </script>
+</body>
+</html>
